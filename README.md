@@ -12,6 +12,8 @@
   <a href="model.py">Model</a> · <a href="train.py">Training</a> · <a href="inference.py">Inference</a> · <a href="evaluate.py">Evaluation</a>
 </p>
 
+[![Figure 2. EM-SNN architecture with the Spike Sobel Modulation module and TM-LIF neuron](assets/architecture.png)](assets/architecture.png)
+
 ## Setup
 
 This PyTorch implementation requires paired images for training. Datasets and pretrained weights are not included.
@@ -50,12 +52,3 @@ python evaluate.py --checkpoint runs/sate_thin/best.pth \
 ```
 
 For a single image, replace `--dataset SateHaze1K --haze thin` in the inference command with `--input image.png`.
-
-<details>
-<summary>Implementation notes</summary>
-
-The model counts integer threshold crossings, which gives a clipped floor. The paper describes rounding. The spatial threshold multiplier defaults to 1/√2. Use `--spatial-alpha 0.6` for the training variant and keep `spatial_alpha.txt` beside the checkpoint.
-
-The original training script monitored test scores. This release uses validation PSNR for checkpoint selection. Exact reproduction of the paper's scores has not been verified.
-
-</details>
